@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Balaji Freight Carriers Portal</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      margin: 12px;
+      background-color: #ffffff;
+      color: #000000;
+      font-size: 14px;
+    }
+    h1 {
+      font-size: 20px;
+      margin: 0 0 12px 0;
+    }
+    h2 {
+      font-size: 16px;
+      margin: 0 0 10px 0;
+    }
+    h3 {
+      font-size: 15px;
+      margin: 0 0 10px 0;
+    }
+    .box {
+      border: 1px solid #000000;
+      padding: 12px;
+      margin-bottom: 16px;
+    }
+    .user-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .form-row {
+      margin-bottom: 10px;
+    }
+    .form-row label {
+      display: block;
+      margin-bottom: 4px;
+      font-weight: bold;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #000000;
+      font-size: 16px;
+      background-color: #ffffff;
+      color: #000000;
+    }
+    button {
+      padding: 8px 14px;
+      margin-top: 6px;
+      margin-right: 6px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .master-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .master-row input {
+      flex: 1;
+      min-width: 180px;
+    }
+    .master-row button {
+      margin-top: 0;
+      margin-right: 0;
+    }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    table {
+      width: 100%;
+      min-width: 720px;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 13px;
+    }
+    th, td {
+      border: 1px solid #000000;
+      padding: 6px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .hidden {
+      display: none;
+    }
+    .error {
+      color: #cc0000;
+      font-weight: bold;
+      margin: 6px 0;
+    }
+
+    /* Desktop layout */
+    @media (min-width: 700px) {
+      body {
+        margin: 20px;
+      }
+      .form-row {
+        display: flex;
+        align-items: center;
+      }
+      .form-row label {
+        display: inline-block;
+        width: 260px;
+        margin-bottom: 0;
+        padding-right: 10px;
+        font-weight: normal;
+      }
+      .form-row input,
+      .form-row select,
+      .form-row textarea {
+        width: 280px;
+        font-size: 14px;
+        padding: 5px;
+      }
+      .master-row {
+        flex-wrap: nowrap;
+        width: auto;
+      }
+      .master-row input {
+        width: 220px;
+        flex: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Balaji Freight Carriers</h1>
+
+  <!-- TOP BAR (Visible when logged in) -->
+  <div id="userBar" class="box user-bar hidden">
+    <div>
+      Logged in as: <strong id="displayUserName"></strong> |
+      Office: <strong id="displayUserOffice"></strong>
+    </div>
+    <button id="logoutBtn" style="margin:0;">Logout</button>
+  </div>
+
+  <!-- LOGIN / CREATE ACCOUNT PAGE -->
+  <div id="loginView" class="box">
+    <h2>Login / Create Account</h2>
+    <div class="form-row">
+      <label for="loginName">Enter Name:</label>
+      <input type="text" id="loginName" placeholder="Full Name">
+    </div>
+    <div class="form-row">
+      <label for="loginOffice">Select Office:</label>
+      <select id="loginOffice">
+        <option value="Head Office (Prayagraj)">Head Office (Prayagraj)</option>
+        <option value="Branch Office (Satna)">Branch Office (Satna)</option>
+      </select>
+    </div>
+    <button id="createAccountBtn">Create Account & Enter</button>
+    <p id="loginMsg" class="error"></p>
+  </div>
+
+  <!-- HEAD OFFICE VIEW (PRAYAGRAJ) -->
+  <div id="headOfficeView" class="hidden">
+    <div class="box">
+      <h2>Head Office (Prayagraj) - Add Master Records</h2>
+
+      <div class="form-row">
+        <label for="newOwnerName">Add Owner Name:</label>
+        <div class="master-row">
+          <input type="text" id="newOwnerName">
+          <button id="addOwnerBtn">Add</button>
+        </div>
+      </div>
+      <div class="form-row">
+        <label for="newTruckNo">Add Truck No.:</label>
+        <div class="master-row">
+          <input type="text" id="newTruckNo">
+          <button id="addTruckBtn">Add</button>
+        </div>
+      </div>
+      <div class="form-row">
+        <label for="newDriverName">Add Driver Name:</label>
+        <div class="master-row">
+          <input type="text" id="newDriverName">
+          <button id="addDriverBtn">Add</button>
+        </div>
+      </div>
+      <div class="form-row">
+        <label for="newPartyName">Add Party Name:</label>
+        <div class="master-row">
+          <input type="text" id="newPartyName">
+          <button id="addPartyBtn">Add</button>
+        </div>
+      </div>
+      <div class="form-row">
+        <label for="newDestName">Add Destination Name:</label>
+        <div class="master-row">
+          <input type="text" id="newDestName">
+          <button id="addDestBtn">Add</button>
+        </div>
+      </div>
+      <p id="masterMsg"></p>
+    </div>
+
+    <!-- PAY ADVANCE FORM -->
+    <div id="payAdvanceBox" class="box hidden">
+      <h3>Pay Advance for Bilty No: <span id="payBiltyNo"></span></h3>
+      <input type="hidden" id="payBiltyDocId">
+      <div class="form-row">
+        <label for="payBankName">Bank Name:</label>
+        <input type="text" id="payBankName">
+      </div>
+      <div class="form-row">
+        <label for="payCashAmount">Cash Amount:</label>
+        <input type="number" step="0.01" id="payCashAmount">
+      </div>
+      <div class="form-row">
+        <label for="payLocation">Cash Payment Location:</label>
+        <select id="payLocation">
+          <option value="Prayagraj">Prayagraj</option>
+          <option value="Satna">Satna</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label for="payRemark">Remark about Payment:</label>
+        <textarea id="payRemark" rows="2"></textarea>
+      </div>
+      <button id="confirmPayAdvanceBtn">Confirm Pay Advance</button>
+      <button id="closePayBoxBtn">Close</button>
+    </div>
+
+    <div class="box">
+      <h2>Created Bilties (From Branch Office)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Bilty No.</th>
+              <th>Date</th>
+              <th>Truck / Driver</th>
+              <th>Party / Destination</th>
+              <th>Weight (MT)</th>
+              <th>Bill Rate / Total Freight</th>
+              <th>Truck Rate / Unloading / Truck Owner Amount</th>
+              <th>Advance Required / Balance</th>
+              <th>Status & Payment Details</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="hoBiltyTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- BRANCH OFFICE VIEW (SATNA) -->
+  <div id="branchOfficeView" class="hidden">
+    <div class="box">
+      <h2>Branch Office (Satna) - Create Bilty</h2>
+      <div class="form-row">
+        <label for="bNo">Bilty No.:</label>
+        <input type="text" id="bNo">
+      </div>
+      <div class="form-row">
+        <label for="bTruck">Truck No.:</label>
+        <select id="bTruck"></select>
+      </div>
+      <div class="form-row">
+        <label for="bDriver">Driver:</label>
+        <select id="bDriver"></select>
+      </div>
+      <div class="form-row">
+        <label for="bDate">Date:</label>
+        <input type="date" id="bDate">
+      </div>
+      <div class="form-row">
+        <label for="bParty">Party Name:</label>
+        <select id="bParty"></select>
+      </div>
+      <div class="form-row">
+        <label for="bDest">Destination:</label>
+        <select id="bDest"></select>
+      </div>
+      <div class="form-row">
+        <label for="bWeight">Weight x Unit (in MT):</label>
+        <input type="number" step="0.01" id="bWeight" value="0">
+      </div>
+      <div class="form-row">
+        <label for="bBillRate">Bill Rate per MT:</label>
+        <input type="number" step="0.01" id="bBillRate" value="0">
+      </div>
+      <div class="form-row">
+        <label for="bTotalFreight">Total Freight (Weight x Bill Rate):</label>
+        <input type="text" id="bTotalFreight" readonly>
+      </div>
+      <div class="form-row">
+        <label for="bUnloading">Unloading:</label>
+        <input type="number" step="0.01" id="bUnloading" value="0">
+      </div>
+      <div class="form-row">
+        <label for="bTruckRate">Truck Rate per MT:</label>
+        <input type="number" step="0.01" id="bTruckRate" value="0">
+      </div>
+      <div class="form-row">
+        <label for="bTruckOwnerAmount">Amount to Truck Owner ((Wt x Truck Rate) + Unloading):</label>
+        <input type="text" id="bTruckOwnerAmount" readonly>
+      </div>
+      <div class="form-row">
+        <label for="bAdvance">Advance Required (Max: Weight x Truck Rate):</label>
+        <input type="number" step="0.01" id="bAdvance" value="0">
+      </div>
+      <div class="form-row">
+        <label for="bBalance">Balance Payment After Advance:</label>
+        <input type="text" id="bBalance" readonly>
+      </div>
+      <p id="biltyMsg" class="error"></p>
+      <button id="publishBiltyBtn">Publish Bilty</button>
+    </div>
+
+    <div class="box">
+      <h2>Published Bilties</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Bilty No.</th>
+              <th>Date</th>
+              <th>Truck / Driver</th>
+              <th>Party / Destination</th>
+              <th>Weight (MT)</th>
+              <th>Total Freight</th>
+              <th>Truck Owner Amount</th>
+              <th>Advance / Balance</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="boBiltyTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      onSnapshot,
+      doc,
+      updateDoc,
+      query,
+      orderBy,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBesA5yN6n5CXDfJcI5YCK961YuQvWANqc",
+      authDomain: "balajifreightcarriers.firebaseapp.com",
+      projectId: "balajifreightcarriers",
+      storageBucket: "balajifreightcarriers.firebasestorage.app",
+      messagingSenderId: "87987476082",
+      appId: "1:87987476082:web:2797ab69cb4dc5427ad4eb"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    let currentUser = null;
+
+    const loginView = document.getElementById("loginView");
+    const userBar = document.getElementById("userBar");
+    const headOfficeView = document.getElementById("headOfficeView");
+    const branchOfficeView = document.getElementById("branchOfficeView");
+
+    const savedUser = localStorage.getItem("bfc_user");
+    if (savedUser) {
+      currentUser = JSON.parse(savedUser);
+      showWorkspace();
+    }
+
+    document.getElementById("createAccountBtn").addEventListener("click", async () => {
+      const name = document.getElementById("loginName").value.trim();
+      const office = document.getElementById("loginOffice").value;
+      const msg = document.getElementById("loginMsg");
+
+      if (!name) {
+        msg.textContent = "Please enter your name.";
+        return;
+      }
+
+      try {
+        await addDoc(collection(db, "users"), {
+          name,
+          office,
+          createdAt: serverTimestamp()
+        });
+        currentUser = { name, office };
+        localStorage.setItem("bfc_user", JSON.stringify(currentUser));
+        msg.textContent = "";
+        showWorkspace();
+      } catch (err) {
+        msg.textContent = "Error: " + err.message;
+      }
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      localStorage.removeItem("bfc_user");
+      currentUser = null;
+      loginView.classList.remove("hidden");
+      userBar.classList.add("hidden");
+      headOfficeView.classList.add("hidden");
+      branchOfficeView.classList.add("hidden");
+    });
+
+    function showWorkspace() {
+      loginView.classList.add("hidden");
+      userBar.classList.remove("hidden");
+      document.getElementById("displayUserName").textContent = currentUser.name;
+      document.getElementById("displayUserOffice").textContent = currentUser.office;
+
+      if (currentUser.office === "Head Office (Prayagraj)") {
+        headOfficeView.classList.remove("hidden");
+        branchOfficeView.classList.add("hidden");
+      } else {
+        branchOfficeView.classList.remove("hidden");
+        headOfficeView.classList.add("hidden");
+      }
+    }
+
+    async function addMasterItem(collectionName, inputId, label) {
+      const input = document.getElementById(inputId);
+      const val = input.value.trim();
+      const msg = document.getElementById("masterMsg");
+      if (!val) {
+        msg.textContent = "Please enter " + label + ".";
+        return;
+      }
+      try {
+        await addDoc(collection(db, collectionName), {
+          name: val,
+          addedBy: currentUser ? currentUser.name : "Head Office",
+          createdAt: serverTimestamp()
+        });
+        input.value = "";
+        msg.textContent = label + " added successfully.";
+      } catch (err) {
+        msg.textContent = "Error: " + err.message;
+      }
+    }
+
+    document.getElementById("addOwnerBtn").addEventListener("click", () => addMasterItem("owners", "newOwnerName", "Owner Name"));
+    document.getElementById("addTruckBtn").addEventListener("click", () => addMasterItem("trucks", "newTruckNo", "Truck No."));
+    document.getElementById("addDriverBtn").addEventListener("click", () => addMasterItem("drivers", "newDriverName", "Driver Name"));
+    document.getElementById("addPartyBtn").addEventListener("click", () => addMasterItem("parties", "newPartyName", "Party Name"));
+    document.getElementById("addDestBtn").addEventListener("click", () => addMasterItem("destinations", "newDestName", "Destination Name"));
+
+    function bindDropdown(collectionName, selectId, placeholder) {
+      const q = query(collection(db, collectionName), orderBy("name"));
+      onSnapshot(
+        q,
+        (snapshot) => {
+          const select = document.getElementById(selectId);
+          select.innerHTML = `<option value="">-- Select ${placeholder} --</option>`;
+          snapshot.forEach((docSnap) => {
+            const opt = document.createElement("option");
+            opt.value = docSnap.data().name;
+            opt.textContent = docSnap.data().name;
+            select.appendChild(opt);
+          });
+        },
+        (error) => {
+          console.error("Error loading " + collectionName + ":", error);
+        }
+      );
+    }
+
+    bindDropdown("trucks", "bTruck", "Truck No.");
+    bindDropdown("drivers", "bDriver", "Driver");
+    bindDropdown("parties", "bParty", "Party");
+    bindDropdown("destinations", "bDest", "Destination");
+
+    const bWeight = document.getElementById("bWeight");
+    const bBillRate = document.getElementById("bBillRate");
+    const bTotalFreight = document.getElementById("bTotalFreight");
+    const bUnloading = document.getElementById("bUnloading");
+    const bTruckRate = document.getElementById("bTruckRate");
+    const bTruckOwnerAmount = document.getElementById("bTruckOwnerAmount");
+    const bAdvance = document.getElementById("bAdvance");
+    const bBalance = document.getElementById("bBalance");
+
+    function calculateBilty() {
+      const weight = parseFloat(bWeight.value) || 0;
+      const billRate = parseFloat(bBillRate.value) || 0;
+      const unloading = parseFloat(bUnloading.value) || 0;
+      const truckRate = parseFloat(bTruckRate.value) || 0;
+      const advance = parseFloat(bAdvance.value) || 0;
+
+      const totalFreight = weight * billRate;
+      const maxAdvance = weight * truckRate;
+      const truckOwnerAmount = maxAdvance + unloading;
+      const balance = truckOwnerAmount - advance;
+
+      bTotalFreight.value = totalFreight.toFixed(2);
+      bTruckOwnerAmount.value = truckOwnerAmount.toFixed(2);
+      bBalance.value = balance.toFixed(2);
+
+      const msg = document.getElementById("biltyMsg");
+      if (advance > maxAdvance) {
+        msg.textContent = "Advance cannot be more than Weight x Truck Rate (" + maxAdvance.toFixed(2) + ").";
+      } else {
+        msg.textContent = "";
+      }
+    }
+
+    [bWeight, bBillRate, bUnloading, bTruckRate, bAdvance].forEach((el) => {
+      el.addEventListener("input", calculateBilty);
+    });
+
+    document.getElementById("publishBiltyBtn").addEventListener("click", async () => {
+      const biltyNo = document.getElementById("bNo").value.trim();
+      const truckNo = document.getElementById("bTruck").value;
+      const driver = document.getElementById("bDriver").value;
+      const date = document.getElementById("bDate").value;
+      const party = document.getElementById("bParty").value;
+      const destination = document.getElementById("bDest").value;
+      const weight = parseFloat(bWeight.value) || 0;
+      const billRate = parseFloat(bBillRate.value) || 0;
+      const unloading = parseFloat(bUnloading.value) || 0;
+      const truckRate = parseFloat(bTruckRate.value) || 0;
+      const advance = parseFloat(bAdvance.value) || 0;
+      const msg = document.getElementById("biltyMsg");
+
+      if (!biltyNo || !truckNo || !driver || !date || !party || !destination) {
+        msg.textContent = "Please fill in all required fields.";
+        return;
+      }
+
+      const maxAdvance = weight * truckRate;
+      if (advance > maxAdvance) {
+        msg.textContent = "Advance cannot be more than Weight x Truck Rate (" + maxAdvance.toFixed(2) + ").";
+        return;
+      }
+
+      const totalFreight = weight * billRate;
+      const truckOwnerAmount = maxAdvance + unloading;
+      const balance = truckOwnerAmount - advance;
+
+      try {
+        await addDoc(collection(db, "bilties"), {
+          biltyNo,
+          truckNo,
+          driver,
+          date,
+          party,
+          destination,
+          weight,
+          billRate,
+          totalFreight,
+          unloading,
+          truckRate,
+          truckOwnerAmount,
+          advance,
+          balance,
+          status: "PUBLISHED",
+          createdBy: currentUser.name,
+          paymentDetails: null,
+          createdAt: serverTimestamp()
+        });
+
+        document.getElementById("bNo").value = "";
+        bWeight.value = "0";
+        bBillRate.value = "0";
+        bUnloading.value = "0";
+        bTruckRate.value = "0";
+        bAdvance.value = "0";
+        calculateBilty();
+        msg.textContent = "Bilty published.";
+      } catch (err) {
+        msg.textContent = "Error: " + err.message;
+      }
+    });
+
+    const biltiesQuery = collection(db, "bilties");
+    onSnapshot(
+      biltiesQuery,
+      (snapshot) => {
+        const hoBody = document.getElementById("hoBiltyTableBody");
+        const boBody = document.getElementById("boBiltyTableBody");
+        hoBody.innerHTML = "";
+        boBody.innerHTML = "";
+
+        const rows = [];
+        snapshot.forEach((docSnap) => {
+          rows.push({ id: docSnap.id, ...docSnap.data() });
+        });
+
+        rows.sort((a, b) => {
+          const ta = a.createdAt?.seconds || 0;
+          const tb = b.createdAt?.seconds || 0;
+          return tb - ta;
+        });
+
+        rows.forEach((b) => {
+          const id = b.id;
+          let payText = "";
+          if (b.paymentDetails) {
+            payText = `<br>Bank: ${b.paymentDetails.bankName || "-"}<br>Cash: ${b.paymentDetails.cashAmount || "0"} (${b.paymentDetails.location || "-"})<br>Remark: ${b.paymentDetails.remark || "-"}`;
+          }
+
+          const hoTr = document.createElement("tr");
+          hoTr.innerHTML = `
+            <td>${b.biltyNo || "-"}</td>
+            <td>${b.date || "-"}</td>
+            <td>Truck: ${b.truckNo || "-"}<br>Driver: ${b.driver || "-"}</td>
+            <td>Party: ${b.party || "-"}<br>Dest: ${b.destination || "-"}</td>
+            <td>${b.weight ?? 0}</td>
+            <td>Rate: ${b.billRate ?? 0}<br>Total: ${Number(b.totalFreight || 0).toFixed(2)}</td>
+            <td>Rate: ${b.truckRate ?? 0}<br>Unloading: ${b.unloading ?? 0}<br>Amount: ${Number(b.truckOwnerAmount || 0).toFixed(2)}</td>
+            <td>Adv: ${Number(b.advance || 0).toFixed(2)}<br>Bal: ${Number(b.balance || 0).toFixed(2)}</td>
+            <td><strong>${b.status || "PUBLISHED"}</strong>${payText}</td>
+            <td>
+              ${b.status !== "CANCELLED" ? `<button data-pay="${id}" data-no="${b.biltyNo}">Pay Advance</button><br>` : ""}
+              ${b.status !== "CANCELLED" ? `<button data-cancel="${id}">Cancel Bilty</button>` : ""}
+            </td>
+          `;
+          hoBody.appendChild(hoTr);
+
+          const boTr = document.createElement("tr");
+          boTr.innerHTML = `
+            <td>${b.biltyNo || "-"}</td>
+            <td>${b.date || "-"}</td>
+            <td>Truck: ${b.truckNo || "-"}<br>Driver: ${b.driver || "-"}</td>
+            <td>Party: ${b.party || "-"}<br>Dest: ${b.destination || "-"}</td>
+            <td>${b.weight ?? 0}</td>
+            <td>${Number(b.totalFreight || 0).toFixed(2)}</td>
+            <td>${Number(b.truckOwnerAmount || 0).toFixed(2)}</td>
+            <td>Adv: ${Number(b.advance || 0).toFixed(2)}<br>Bal: ${Number(b.balance || 0).toFixed(2)}</td>
+            <td><strong>${b.status || "PUBLISHED"}</strong>${payText}</td>
+          `;
+          boBody.appendChild(boTr);
+        });
+
+        hoBody.querySelectorAll("button[data-pay]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            document.getElementById("payBiltyDocId").value = btn.getAttribute("data-pay");
+            document.getElementById("payBiltyNo").textContent = btn.getAttribute("data-no");
+            document.getElementById("payAdvanceBox").classList.remove("hidden");
+          });
+        });
+
+        hoBody.querySelectorAll("button[data-cancel]").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const docId = btn.getAttribute("data-cancel");
+            await updateDoc(doc(db, "bilties", docId), { status: "CANCELLED" });
+          });
+        });
+      },
+      (error) => {
+        console.error("Error loading bilties:", error);
+        document.getElementById("masterMsg").textContent = "Error loading bilties: " + error.message;
+      }
+    );
+
+    document.getElementById("confirmPayAdvanceBtn").addEventListener("click", async () => {
+      const docId = document.getElementById("payBiltyDocId").value;
+      const bankName = document.getElementById("payBankName").value.trim();
+      const cashAmount = document.getElementById("payCashAmount").value.trim();
+      const location = document.getElementById("payLocation").value;
+      const remark = document.getElementById("payRemark").value.trim();
+
+      if (!docId) return;
+
+      await updateDoc(doc(db, "bilties", docId), {
+        status: "ADVANCE PAID",
+        paymentDetails: {
+          bankName,
+          cashAmount,
+          location,
+          remark,
+          paidBy: currentUser.name
+        }
+      });
+
+      document.getElementById("payBankName").value = "";
+      document.getElementById("payCashAmount").value = "";
+      document.getElementById("payRemark").value = "";
+      document.getElementById("payAdvanceBox").classList.add("hidden");
+    });
+
+    document.getElementById("closePayBoxBtn").addEventListener("click", () => {
+      document.getElementById("payAdvanceBox").classList.add("hidden");
+    });
+  </script>
+</body>
+</html>
